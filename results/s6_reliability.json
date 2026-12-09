@@ -29,78 +29,87 @@
       }
     ]
   },
-  "measured_at": "2026-12-09T09:29:05Z",
-  "note": "Mode mock trả cùng kết quả cho cùng (task, config, attempt), nên pass@3 = pass^3. Muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới.",
+  "measured_at": "2026-12-09T09:56:58Z",
+  "note": "Live: mỗi lượt xóa .cache/llm nên model được gọi lại thật; chênh lệch giữa các lượt là độ dao động của model.",
   "reliability": {
     "v0": {
-      "pass_all_k": 0.5,
-      "pass_at_k": 0.5,
-      "unstable_tasks": []
+      "pass_all_k": 0.675,
+      "pass_at_k": 0.75,
+      "unstable_tasks": [
+        "val-merge-config-42f448b180",
+        "val-merge-config-47b56aaf6e",
+        "val-merge-config-49cb7a0c98"
+      ]
     },
     "v1": {
-      "pass_all_k": 0.7,
-      "pass_at_k": 0.7,
-      "unstable_tasks": []
+      "pass_all_k": 0.775,
+      "pass_at_k": 0.875,
+      "unstable_tasks": [
+        "val-merge-config-47b56aaf6e",
+        "val-merge-config-70676c0963",
+        "val-paginate-cc75e65985",
+        "val-paginate-f342dc4d55"
+      ]
     }
   },
   "runs": [
     {
       "cache_cleared": true,
-      "mode": "mock",
+      "mode": "live",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
       "run": 1,
-      "run_id": "s6-run1-3217ce58",
+      "run_id": "s6-run1-0c8b3976",
       "seed": 2311,
-      "started_at": "2026-12-09T09:27:18Z",
+      "started_at": "2026-12-09T09:39:15Z",
       "temperature": 0,
       "v0": {
         "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
-        "passed": 20,
+        "passed": 28,
         "total": 40
       },
       "v1": {
         "config_hash": "a27005cdb0f514707ff746569ea8ef132f0b97b6227e6ce4527ab428f16db7d4",
-        "passed": 28,
+        "passed": 33,
         "total": 40
       }
     },
     {
       "cache_cleared": true,
-      "mode": "mock",
+      "mode": "live",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
       "run": 2,
-      "run_id": "s6-run2-953f8250",
+      "run_id": "s6-run2-5a338c78",
       "seed": 2311,
-      "started_at": "2026-12-09T09:27:55Z",
+      "started_at": "2026-12-09T09:44:54Z",
       "temperature": 0,
       "v0": {
         "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
-        "passed": 20,
+        "passed": 30,
         "total": 40
       },
       "v1": {
         "config_hash": "a27005cdb0f514707ff746569ea8ef132f0b97b6227e6ce4527ab428f16db7d4",
-        "passed": 28,
+        "passed": 33,
         "total": 40
       }
     },
     {
       "cache_cleared": true,
-      "mode": "mock",
+      "mode": "live",
       "model": "qwen/qwen3-coder-30b-a3b-instruct",
       "run": 3,
-      "run_id": "s6-run3-842951e6",
+      "run_id": "s6-run3-3094ca1c",
       "seed": 2311,
-      "started_at": "2026-12-09T09:28:32Z",
+      "started_at": "2026-12-09T09:50:34Z",
       "temperature": 0,
       "v0": {
         "config_hash": "964ede15b100d6215f1234a16d2165c93deacaf6119de153417ed8f2e63e973c",
-        "passed": 20,
+        "passed": 27,
         "total": 40
       },
       "v1": {
         "config_hash": "a27005cdb0f514707ff746569ea8ef132f0b97b6227e6ce4527ab428f16db7d4",
-        "passed": 28,
+        "passed": 34,
         "total": 40
       }
     }

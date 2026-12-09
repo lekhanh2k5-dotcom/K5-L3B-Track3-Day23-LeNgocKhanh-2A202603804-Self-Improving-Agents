@@ -54,7 +54,9 @@ def main():
         "drift_series": {"threshold": 0.85, "weeks": series,
                          "alert_weeks": [row["week"] for row in series if row["alert"]]},
         "note": ("Mode mock trả cùng kết quả cho cùng (task, config, attempt), nên pass@3 = pass^3. "
-                 "Muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới."),
+                 "Muốn thấy chênh lệch phải chạy live, mỗi lượt một workspace mới."
+                 if runs[0]["mode"] == "mock" else
+                 "Live: mỗi lượt xóa .cache/llm nên model được gọi lại thật; chênh lệch giữa các lượt là độ dao động của model."),
         "traces": "results/s6/<config>-val-run<n>.jsonl",
     })
 
