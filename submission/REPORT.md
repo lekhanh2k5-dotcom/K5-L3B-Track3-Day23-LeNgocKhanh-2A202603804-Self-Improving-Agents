@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Val chỉ có 40 cặp nên b − c ≥ 4 (+10 pp) là mức tăng tối thiểu đủ rõ; cho phép tối đa 2 bài bị làm hỏng nhưng không bài protected nào; giới hạn token +20 % để tránh cải thiện nhờ nhồi context; không bắt buộc p < alpha vì với 40 cặp McNemar khó đạt ý nghĩa thống kê, nhưng vẫn báo p và CI. |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
