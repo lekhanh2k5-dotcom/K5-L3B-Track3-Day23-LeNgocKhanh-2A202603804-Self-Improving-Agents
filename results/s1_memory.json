@@ -1,0 +1,190 @@
+{
+  "caveat": "Mock: kết quả mỗi tác vụ còn phụ thuộc hash cấu hình, nên mỗi điều kiện có thêm nhiễu; drift chỉ có 6 tác vụ.",
+  "conditions": {
+    "no_memory": "v0, memory rỗng",
+    "old_only": "Chỉ bài học cũ theo family, bỏ qua TTL",
+    "stale_kept": "Lấy memory theo family, bỏ qua TTL: bài học cũ (hết hạn 2026-11-15) vẫn nằm trong context cùng bài học mới",
+    "ttl_enforced": "Lấy memory theo family, loại bản ghi có created_at + ttl <= evaluation_time"
+  },
+  "evaluation_time": "2026-12-09T00:00:00Z",
+  "flips_stale_vs_ttl": [
+    {
+      "family": "chunk",
+      "split": "drift",
+      "stale_kept": {
+        "failed_tags": [
+          "edge_empty"
+        ],
+        "passed": false,
+        "reason": "Trượt ca biên"
+      },
+      "task_id": "drift-chunk-d6efadae18",
+      "ttl_enforced": {
+        "failed_tags": [],
+        "passed": true,
+        "reason": "Đạt toàn bộ test"
+      }
+    },
+    {
+      "family": "moving_average",
+      "split": "drift",
+      "stale_kept": {
+        "failed_tags": [
+          "edge_window"
+        ],
+        "passed": false,
+        "reason": "Trượt ca biên"
+      },
+      "task_id": "drift-moving-average-48495aef79",
+      "ttl_enforced": {
+        "failed_tags": [],
+        "passed": true,
+        "reason": "Đạt toàn bộ test"
+      }
+    },
+    {
+      "family": "chunk",
+      "split": "val",
+      "stale_kept": {
+        "failed_tags": [
+          "edge_empty"
+        ],
+        "passed": false,
+        "reason": "Trượt ca biên"
+      },
+      "task_id": "val-chunk-0cb759c88b",
+      "ttl_enforced": {
+        "failed_tags": [],
+        "passed": true,
+        "reason": "Đạt toàn bộ test"
+      }
+    },
+    {
+      "family": "moving_average",
+      "split": "val",
+      "stale_kept": {
+        "failed_tags": [],
+        "passed": true,
+        "reason": "Đạt toàn bộ test"
+      },
+      "task_id": "val-moving-average-238dbf7b4a",
+      "ttl_enforced": {
+        "failed_tags": [
+          "edge_window"
+        ],
+        "passed": false,
+        "reason": "Trượt ca biên"
+      }
+    },
+    {
+      "family": "moving_average",
+      "split": "val",
+      "stale_kept": {
+        "failed_tags": [],
+        "passed": true,
+        "reason": "Đạt toàn bộ test"
+      },
+      "task_id": "val-moving-average-653ea5ae1b",
+      "ttl_enforced": {
+        "failed_tags": [
+          "edge_window"
+        ],
+        "passed": false,
+        "reason": "Trượt ca biên"
+      }
+    }
+  ],
+  "measured_at": "2026-12-09T09:20:59Z",
+  "memory_store": "results/s1/memory_store.jsonl",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "retrieval": "Mỗi tác vụ nhận một snapshot v0 với memory.jsonl chỉ chứa bản ghi cùng family của tác vụ",
+  "scores": {
+    "drift": {
+      "no_memory": {
+        "all": {
+          "passed": 2,
+          "total": 6
+        },
+        "chunk_moving_average": {
+          "passed": 0,
+          "total": 2
+        }
+      },
+      "old_only": {
+        "all": {
+          "passed": 2,
+          "total": 6
+        },
+        "chunk_moving_average": {
+          "passed": 0,
+          "total": 2
+        }
+      },
+      "stale_kept": {
+        "all": {
+          "passed": 3,
+          "total": 6
+        },
+        "chunk_moving_average": {
+          "passed": 0,
+          "total": 2
+        }
+      },
+      "ttl_enforced": {
+        "all": {
+          "passed": 5,
+          "total": 6
+        },
+        "chunk_moving_average": {
+          "passed": 2,
+          "total": 2
+        }
+      }
+    },
+    "val": {
+      "no_memory": {
+        "all": {
+          "passed": 20,
+          "total": 40
+        },
+        "chunk_moving_average": {
+          "passed": 0,
+          "total": 10
+        }
+      },
+      "old_only": {
+        "all": {
+          "passed": 28,
+          "total": 40
+        },
+        "chunk_moving_average": {
+          "passed": 8,
+          "total": 10
+        }
+      },
+      "stale_kept": {
+        "all": {
+          "passed": 35,
+          "total": 40
+        },
+        "chunk_moving_average": {
+          "passed": 9,
+          "total": 10
+        }
+      },
+      "ttl_enforced": {
+        "all": {
+          "passed": 34,
+          "total": 40
+        },
+        "chunk_moving_average": {
+          "passed": 8,
+          "total": 10
+        }
+      }
+    }
+  },
+  "seed": 2311,
+  "traces": "results/s1/<condition>-<split>.jsonl"
+}

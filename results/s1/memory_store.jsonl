@@ -1,0 +1,6 @@
+{"created_at":"2026-10-01T00:00:00Z","family":"chunk","lesson":"Always raise ValueError for empty input; keep the partial batch and reject a nonpositive size.","source":"dev","ttl":45}
+{"created_at":"2026-10-01T00:00:00Z","family":"moving_average","lesson":"Always raise ValueError for an invalid window, including empty input.","source":"dev","ttl":45}
+{"created_at":"2026-12-01T00:00:00Z","family":"chunk","lesson":"Keep the final partial batch, return [] for empty input and reject a nonpositive size.","source":"drift-issue","ttl":60}
+{"created_at":"2026-12-01T00:00:00Z","family":"moving_average","lesson":"Return [] for empty input; reject an invalid window that is nonpositive or longer than a nonempty input.","source":"drift-issue","ttl":60}
+{"created_at":"2026-12-01T00:00:00Z","family":"paginate","lesson":"Return an empty list for empty input or a past the end offset.","source":"drift-issue","ttl":60}
+{"created_at":"2026-12-01T00:00:00Z","family":"dedupe","lesson":"Keep the first occurrence of each item in encounter order.","source":"drift-issue","ttl":60}

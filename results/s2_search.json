@@ -1,0 +1,195 @@
+{
+  "baseline_v0": {
+    "val": {
+      "passed": 20,
+      "protected_failed": [
+        "val-chunk-89d0ae5397",
+        "val-dedupe-461eceb584",
+        "val-moving-average-653ea5ae1b"
+      ],
+      "rate": 0.5,
+      "tokens_per_task": 466.55,
+      "total": 40,
+      "trace": "results/s2/v0-val.jsonl"
+    },
+    "val_b": {
+      "passed": 7,
+      "protected_failed": [],
+      "rate": 0.35,
+      "tokens_per_task": 459.05,
+      "total": 20,
+      "trace": "results/s2/v0-val_b.jsonl"
+    }
+  },
+  "candidates": [
+    {
+      "config_hash": "a27005cdb0f514707ff746569ea8ef132f0b97b6227e6ce4527ab428f16db7d4",
+      "guard_ok": true,
+      "guard_reasons": [],
+      "lesson": "Before computing, reject empty input and a nonpositive size or window with ValueError. For a rolling window, also reject a window longer than the input. When splitting into batches, keep the final partial batch.",
+      "name": "s2_k1",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "passed": 28,
+        "protected_failed": [
+          "val-chunk-89d0ae5397",
+          "val-dedupe-461eceb584",
+          "val-moving-average-653ea5ae1b",
+          "val-paginate-0e8af1df35"
+        ],
+        "rate": 0.7,
+        "tokens_per_task": 520.88,
+        "total": 40,
+        "trace": "results/s2/s2_k1-val.jsonl"
+      },
+      "val_b": {
+        "passed": 12,
+        "protected_failed": [],
+        "rate": 0.6,
+        "tokens_per_task": 513.3,
+        "total": 20,
+        "trace": "results/s2/s2_k1-val_b.jsonl"
+      }
+    },
+    {
+      "config_hash": "53eb691fc57bb1615583fd201d05979358e88f5802b36eba4d1f0b22fa4510d1",
+      "guard_ok": true,
+      "guard_reasons": [],
+      "lesson": "When dividing items into batches, keep the final partial batch and reject empty input and a nonpositive size with ValueError.",
+      "name": "s2_k2",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "passed": 26,
+        "protected_failed": [
+          "val-chunk-89d0ae5397",
+          "val-dedupe-461eceb584",
+          "val-merge-config-47b56aaf6e",
+          "val-moving-average-653ea5ae1b"
+        ],
+        "rate": 0.65,
+        "tokens_per_task": 499.65,
+        "total": 40,
+        "trace": "results/s2/s2_k2-val.jsonl"
+      },
+      "val_b": {
+        "passed": 11,
+        "protected_failed": [],
+        "rate": 0.55,
+        "tokens_per_task": 490.45,
+        "total": 20,
+        "trace": "results/s2/s2_k2-val_b.jsonl"
+      }
+    },
+    {
+      "config_hash": "72dbde3a93292e9b76b2aebf5e6910644b2d489729fa56c888b28acf11d9f0d0",
+      "guard_ok": true,
+      "guard_reasons": [],
+      "lesson": "For rolling means, reject a nonpositive window and a window longer than the input, including empty input, with ValueError.",
+      "name": "s2_k3",
+      "target_cluster": "moving_average:edge_window",
+      "val": {
+        "passed": 22,
+        "protected_failed": [
+          "val-chunk-89d0ae5397",
+          "val-dedupe-461eceb584",
+          "val-moving-average-653ea5ae1b",
+          "val-normalize-name-3840694b19"
+        ],
+        "rate": 0.55,
+        "tokens_per_task": 496.77,
+        "total": 40,
+        "trace": "results/s2/s2_k3-val.jsonl"
+      },
+      "val_b": {
+        "passed": 9,
+        "protected_failed": [],
+        "rate": 0.45,
+        "tokens_per_task": 489.1,
+        "total": 20,
+        "trace": "results/s2/s2_k3-val_b.jsonl"
+      }
+    },
+    {
+      "config_hash": "f615f1fb5ef3a8da66455289e9acf244c3e0da9e8e80ec902f35fd0b1b779134",
+      "guard_ok": true,
+      "guard_reasons": [],
+      "lesson": "When removing duplicates, keep the first occurrence of each item in encounter order, accept lists as items, support reversing the output and drop the configured sentinel.",
+      "name": "s2_k4",
+      "target_cluster": "dedupe:edge_order",
+      "val": {
+        "passed": 23,
+        "protected_failed": [
+          "val-chunk-89d0ae5397",
+          "val-dedupe-461eceb584",
+          "val-moving-average-653ea5ae1b",
+          "val-round-money-1df8f3af68"
+        ],
+        "rate": 0.575,
+        "tokens_per_task": 510.65,
+        "total": 40,
+        "trace": "results/s2/s2_k4-val.jsonl"
+      },
+      "val_b": {
+        "passed": 14,
+        "protected_failed": [],
+        "rate": 0.7,
+        "tokens_per_task": 503.15,
+        "total": 20,
+        "trace": "results/s2/s2_k4-val_b.jsonl"
+      }
+    },
+    {
+      "config_hash": "170b526db6f57831ae1947a271a58f474f14f3ca8b8e70f77327c3fe7dbc4464",
+      "guard_ok": true,
+      "guard_reasons": [],
+      "lesson": "Raise ValueError for empty input or a nonpositive size only when the issue says to reject it; otherwise return an empty result. Keep the final partial batch when splitting into batches.",
+      "name": "s2_k5",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "passed": 27,
+        "protected_failed": [
+          "val-dedupe-461eceb584",
+          "val-moving-average-653ea5ae1b",
+          "val-normalize-name-3840694b19"
+        ],
+        "rate": 0.675,
+        "tokens_per_task": 514.77,
+        "total": 40,
+        "trace": "results/s2/s2_k5-val.jsonl"
+      },
+      "val_b": {
+        "passed": 12,
+        "protected_failed": [],
+        "rate": 0.6,
+        "tokens_per_task": 506.45,
+        "total": 20,
+        "trace": "results/s2/s2_k5-val_b.jsonl"
+      }
+    }
+  ],
+  "k": 5,
+  "mean_val_rate_of_5": 0.63,
+  "measured_at": "2026-12-09T09:18:35Z",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "seed": 2311,
+  "selected": "s2_k1",
+  "selected_val_b_gain_pp": 25.0,
+  "selected_val_b_rate": 0.6,
+  "selected_val_gain_pp": 20.0,
+  "selected_val_rate": 0.7,
+  "selection_rule": "Chọn ứng viên qua guard có số bài đạt val cao nhất; hòa thì ít token/tác vụ hơn, rồi số thứ tự nhỏ hơn. val_b chỉ đo sau khi đã chọn.",
+  "simulation": {
+    "mean_best": 0.69013,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "simulation_optimism_pp": 9.01,
+  "val_scores": {
+    "s2_k1": 0.7,
+    "s2_k2": 0.65,
+    "s2_k3": 0.55,
+    "s2_k4": 0.575,
+    "s2_k5": 0.675
+  }
+}
