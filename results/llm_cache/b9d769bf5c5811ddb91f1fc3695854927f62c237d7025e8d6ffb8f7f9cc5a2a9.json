@@ -1,0 +1,7 @@
+{
+  "cache_key": "b9d769bf5c5811ddb91f1fc3695854927f62c237d7025e8d6ffb8f7f9cc5a2a9",
+  "mode": "mock",
+  "model": "qwen/qwen3-coder-30b-a3b-instruct",
+  "provider": "mock",
+  "response": "{\"change_type\":\"edit_prompt\",\"content\":\"Repair the reported Python function. Preserve the function name and signature.\\nReturn exactly one fenced python block containing the complete replacement function.\\nPrefer a small repair which preserves the issue's contract and existing behavior.\\nRead the issue, source, and visible example carefully before writing the function.\\nReview boundary conditions, value types, and the result order when relevant.\\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\\nKeep explicit None distinct from a missing key when combining settings.\\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\\nBefore computing, reject empty input and a nonpositive size or window with ValueError. For a rolling window, also reject a window longer than the input. When splitting into batches, keep the final partial batch.\\n\",\"hypothesis\":\"Prompt v0 chỉ nhắc chung về boundary conditions, không yêu cầu từ chối input rỗng và size ≤ 0, nên agent sửa phần chia batch nhưng bỏ qua validation ca biên.\",\"predicted_delta_pp\":10,\"predicted_token_change_pct\":5,\"target_cluster\":\"chunk:edge_empty\",\"target_file\":\"system_prompt.md\"}"
+}
